@@ -1,0 +1,4 @@
+selenium==4.54.0
+pandas==2.3.3
+# Airflow does not run on Windows, it works in Docker (see Dockerfile):
+# apache-airflow==2.10.5

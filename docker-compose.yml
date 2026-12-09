@@ -1,0 +1,25 @@
+name: cards-pipeline
+
+services:
+  airflow:
+    build: .
+    image: cards-airflow
+    container_name: cards-airflow
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: admin
+      _AIRFLOW_WWW_USER_PASSWORD: admin
+      PROJECT_DIR: /opt/airflow/project
+      TZ: Asia/Almaty
+    volumes:
+      - ./airflow_dag.py:/opt/airflow/dags/airflow_dag.py
+      - ./src:/opt/airflow/project/src
+      - ./data:/opt/airflow/project/data
+      - ./create_table.sql:/opt/airflow/project/create_table.sql
+      - ./logs:/opt/airflow/logs
+    shm_size: "1gb"
