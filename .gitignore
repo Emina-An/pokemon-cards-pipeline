@@ -1,0 +1,7 @@
+.venv/
+.selenium/
+__pycache__/
+logs/scheduler/
+logs/dag_processor_manager/
+data/raw.json
+data/clean.csv
